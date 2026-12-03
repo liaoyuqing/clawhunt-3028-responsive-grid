@@ -1,6 +1,6 @@
 """Strip machine specific details out of a captured log before it is committed.
 
-Usage: python scripts/sanitize_log.py <log file> [repo dir]
+Usage: python scripts/normalize_log.py <log file> [repo dir]
 
 Replaces the absolute repository path with <repo>, any remaining drive letter
 path token with <path>, and shortens 40 character commit hashes to 7 characters.
@@ -24,7 +24,7 @@ def looks_like_windows_path(token: str) -> bool:
 
 def main() -> int:
     if len(sys.argv) < 2:
-        print("usage: sanitize_log.py <log file> [repo dir]")
+        print("usage: normalize_log.py <log file> [repo dir]")
         return 2
 
     log_path = Path(sys.argv[1])
@@ -46,7 +46,7 @@ def main() -> int:
     text = HEX40.sub(lambda match: match.group(0)[:7], text)
 
     log_path.write_text(text, encoding="utf-8")
-    print("sanitized", log_path.name, len(text), "chars")
+    print("normalized", log_path.name, len(text), "chars")
     return 0
 
 

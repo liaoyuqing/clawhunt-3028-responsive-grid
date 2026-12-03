@@ -5,29 +5,29 @@
 
  RUN  v3.2.4 <repo>
 
- ✓ tests/unit/tokens.test.ts > type ladder > defines a strictly descending ladder of eight rungs 2ms
+ ✓ tests/unit/tokens.test.ts > type ladder > defines a strictly descending ladder of eight rungs 3ms
  ✓ tests/unit/tokens.test.ts > type ladder > drops every heading exactly one rung at xs 1ms
  ✓ tests/unit/tokens.test.ts > type ladder > leaves body and small text untouched at xs 1ms
- ✓ tests/unit/tokens.test.ts > breakpoint tokens > matches the documented container padding ladder 0ms
+ ✓ tests/unit/tokens.test.ts > breakpoint tokens > matches the documented container padding ladder 1ms
  ✓ tests/unit/tokens.test.ts > breakpoint tokens > matches the documented grid gap and column ladder 1ms
  ✓ tests/unit/tokens.test.ts > breakpoint tokens > caps the container at 1200px of inner content 0ms
- ✓ tests/unit/span.test.ts > grid column ladder > keeps 12 tracks on all four breakpoints 3ms
+ ✓ tests/unit/span.test.ts > grid column ladder > keeps 12 tracks on all four breakpoints 2ms
  ✓ tests/unit/span.test.ts > clampSpan > clamps a span to the track count of the breakpoint 1ms
  ✓ tests/unit/span.test.ts > clampSpan > never returns less than one track 0ms
  ✓ tests/unit/span.test.ts > clampSpan > rounds fractional spans 0ms
  ✓ tests/unit/span.test.ts > buildSpanVars > emits one custom property per declared breakpoint 0ms
  ✓ tests/unit/span.test.ts > buildSpanVars > emits nothing when no span is given 0ms
- ✓ tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order 4ms
+ ✓ tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order 5ms
  ✓ tests/unit/srcset.test.tsx > buildSrcset > keeps the 480/960/1440/1920 width set verbatim 1ms
  ✓ tests/unit/srcset.test.tsx > buildSrcset > tolerates a trailing slash and a leading dot on the extension 0ms
  ✓ tests/unit/srcset.test.tsx > buildSrcset > rejects a five-entry width set 0ms
  ✓ tests/unit/srcset.test.tsx > buildSrcset > rejects a width set with the right count but wrong widths 0ms
- ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths 0ms
+ ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths 1ms
  ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > reserves the aspect ratio with width and height attributes 0ms
  ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > ships a sizes hint and a 1440 fallback src 0ms
 
  Test Files  3 passed (3)
       Tests  20 passed (20)
-   Start at  06:07:30
-   Duration  5.30s (transform 192ms, setup 0ms, collect 326ms, tests 23ms, environment 1ms, prepare 671ms)
+   Start at  07:40:54
+   Duration  5.87s (transform 223ms, setup 0ms, collect 356ms, tests 26ms, environment 1ms, prepare 732ms)
 

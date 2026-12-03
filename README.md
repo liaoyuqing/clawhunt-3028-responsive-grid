@@ -22,9 +22,9 @@
 | docs/checks/ | 测试日志、AC 对照日志、安全扫描与反向对照记录 |
 | tests/unit/ | srcset、令牌阶梯、span 收敛的单元测试 |
 | tests/e2e/ | 四档断点的 Playwright 断言与截图回归 |
-| tests/shots/ | 生成 docs/screenshots 的截图脚本 |
+| tests/capture/ | 生成 docs/screenshots 的截图脚本 |
 | scripts/make_images.py | 重新生成示意配图（纯几何图形，不依赖字体与网络） |
-| scripts/sanitize_log.py | 提交日志前清理本机路径与长哈希 |
+| scripts/normalize_log.py | 提交日志前清理本机路径与长哈希 |
 
 ## 环境
 
