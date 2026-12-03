@@ -1,0 +1,5 @@
+# viewport | file | bytes | sha256 (first 12) | page height | horizontal overflow
+375x812 | docs/screenshots/home-xs-375x812.png | 237735 | ba6bb66cfaa2 | 3699 | false
+768x1024 | docs/screenshots/home-sm-768x1024.png | 316326 | 1fed1042a7bc | 3177 | false
+1280x800 | docs/screenshots/home-lg-1280x800.png | 384244 | d54d8b9ec2dc | 3437 | false
+1920x1080 | docs/screenshots/home-lg-1920x1080.png | 410188 | 343b380819aa | 3437 | false

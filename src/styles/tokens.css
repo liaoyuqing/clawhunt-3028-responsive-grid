@@ -1,0 +1,82 @@
+/* Design tokens. Single source of truth for breakpoints, gutters and type sizes.
+   Breakpoints: xs < 576px, sm 576-991px, md 992-1279px, lg >= 1280px.
+   See docs/breakpoints.md for the human readable table. */
+
+:root {
+  color-scheme: light;
+
+  --brand-900: #0b2533;
+  --brand-700: #12455f;
+  --brand-500: #1f7a99;
+  --accent-600: #b86a15;
+  --accent-500: #d98324;
+  --ink-900: #101c24;
+  --ink-700: #2c3f4a;
+  --ink-600: #4b5f6a;
+  --line-200: #dbe4ea;
+  --surface-0: #ffffff;
+  --surface-50: #f4f7f9;
+
+  /* Type ladder. Every heading token points at one rung of this ladder. */
+  --fs-48: 48px;
+  --fs-40: 40px;
+  --fs-32: 32px;
+  --fs-26: 26px;
+  --fs-22: 22px;
+  --fs-18: 18px;
+  --fs-16: 16px;
+  --fs-14: 14px;
+
+  --fs-h1: var(--fs-40);
+  --fs-h2: var(--fs-32);
+  --fs-h3: var(--fs-26);
+  --fs-body: var(--fs-16);
+  --fs-small: var(--fs-14);
+  --lh-tight: 1.15;
+  --lh-body: 1.7;
+
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+
+  /* Layout tokens, overridden per breakpoint below. */
+  --container-max: 1200px;
+  --pad-inline: 16px;
+  --grid-cols: 4;
+  --grid-gap: 16px;
+  --section-gap: 48px;
+}
+
+@media (min-width: 576px) {
+  :root {
+    --pad-inline: 24px;
+    --grid-cols: 6;
+    --grid-gap: 20px;
+    --section-gap: 64px;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --pad-inline: 32px;
+    --grid-cols: 12;
+    --grid-gap: 24px;
+    --section-gap: 80px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --pad-inline: 40px;
+    --grid-cols: 12;
+    --grid-gap: 32px;
+    --section-gap: 96px;
+  }
+}
+
+/* xs only: every heading drops exactly one rung of the type ladder. */
+@media (max-width: 575px) {
+  :root {
+    --fs-h1: var(--fs-32);
+    --fs-h2: var(--fs-26);
+    --fs-h3: var(--fs-22);
+  }
+}

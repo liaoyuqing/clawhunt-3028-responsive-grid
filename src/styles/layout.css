@@ -1,0 +1,67 @@
+/* Container and 12-column grid. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-900);
+  background: var(--surface-0);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--pad-inline) * 2);
+  margin-inline: auto;
+  padding-inline: var(--pad-inline);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+/* Strict mode keeps 12 tracks on every breakpoint. */
+.grid[data-collapse="off"] {
+  --grid-cols: 12;
+}
+
+.grid-item {
+  grid-column: span var(--span-lg, 12);
+  min-width: 0;
+}
+
+@media (max-width: 1279px) {
+  .grid-item {
+    grid-column: span var(--span-md, 12);
+  }
+}
+
+@media (max-width: 991px) {
+  .grid-item {
+    grid-column: span var(--span-sm, 6);
+  }
+}
+
+@media (max-width: 575px) {
+  .grid-item {
+    grid-column: span var(--span-xs, 4);
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--space, 16px);
+}
