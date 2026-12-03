@@ -1,0 +1,23 @@
+# Repository hygiene scan (tracked files only, git grep over HEAD)
+# Checks are case insensitive; REVIEW means the hit count differs from the expectation.
+
+OK | hits=0 | expected=0 | platform api key prefix | pattern=cph_
+OK | hits=0 | expected=0 | github token prefixes | pattern=ghp_|gho_|github_pat_
+OK | hits=0 | expected=0 | authorization bearer headers | pattern=authorization: bearer
+OK | hits=0 | expected=0 | private key blocks | pattern=PRIVATE KEY
+OK | hits=0 | expected=0 | local work path token | pattern=AI接单
+OK | hits=0 | expected=0 | forward slash work path | pattern=E:/|delivery/work/
+OK | hits=0 | expected=0 | platform product name | pattern=Clawhunt
+OK | hits=0 | expected=0 | windows drive path | pattern=E:\\
+OK | hits=0 | expected=0 | banned words | pattern=TODO|FIXME|placeholder|xxx
+
+# loopback literals: only the local Playwright preview server address
+INFO | hits=2 | expected=2 | loopback literals
+    playwright.config.ts:4:const BASE_URL = 'http://127.0.0.1:' + PORT;
+    playwright.config.ts:44:    command: 'npm run preview -- --port ' + PORT + ' --strictPort --host 127.0.0.1',
+
+# long commit-like hex strings in tracked text files
+OK | hits=0 | expected=0 | 40 character hex strings
+
+# data statement
+All names, numbers and images are invented for this demo page; no real company, person or customer data is present.

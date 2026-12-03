@@ -1,0 +1,190 @@
+﻿# Negative control: mutate the source on purpose, prove the suite turns red, restore.
+
+[case 1] srcset gains a fifth width 2560
+  mutated line: export const SRCSET_WIDTHS = [480, 960, 1440, 1920, 2560] as const;
+
+ RUN  v3.2.4 <repo>
+
+ × tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order 16ms
+   → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+ × tests/unit/srcset.test.tsx > buildSrcset > keeps the 480/960/1440/1920 width set verbatim 2ms
+   → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+ × tests/unit/srcset.test.tsx > buildSrcset > tolerates a trailing slash and a leading dot on the extension 1ms
+   → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+ × tests/unit/srcset.test.tsx > buildSrcset > rejects a five-entry width set 4ms
+   → expected [ 480, 960, 1440, 1920, 2560, 2560 ] to have a length of 5 but got 6
+ ✓ tests/unit/srcset.test.tsx > buildSrcset > rejects a width set with the right count but wrong widths 1ms
+ × tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths 1ms
+   → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+ ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > reserves the aspect ratio with width and height attributes 0ms
+ ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > ships a sizes hint and a 1440 fallback src 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order
+AssertionError: expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+
+- Expected
++ Received
+
+  [
+    480,
+    960,
+    1440,
+    1920,
++   2560,
+  ]
+
+ ❯ tests/unit/srcset.test.tsx:15:33
+     13|   it('emits exactly the four required widths in ascending order', () =…
+     14|     const value = buildSrcset('/images/hero');
+     15|     expect(srcsetWidths(value)).toEqual([480, 960, 1440, 1920]);
+       |                                 ^
+     16|     expect(value.split(',')).toHaveLength(4);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/unit/srcset.test.tsx > buildSrcset > keeps the 480/960/1440/1920 width set verbatim
+AssertionError: expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+
+- Expected
++ Received
+
+  [
+    480,
+    960,
+    1440,
+    1920,
++   2560,
+  ]
+
+ ❯ tests/unit/srcset.test.tsx:20:27
+     18| 
+     19|   it('keeps the 480/960/1440/1920 width set verbatim', () => {
+     20|     expect(SRCSET_WIDTHS).toEqual([480, 960, 1440, 1920]);
+       |                           ^
+     21|     expect(buildSrcset('/images/hero')).toBe(
+     22|       '/images/hero-480.webp 480w, /images/hero-960.webp 960w, ' +
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/srcset.test.tsx > buildSrcset > tolerates a trailing slash and a leading dot on the extension
+AssertionError: expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+
+- Expected
++ Received
+
+  [
+    480,
+    960,
+    1440,
+    1920,
++   2560,
+  ]
+
+ ❯ tests/unit/srcset.test.tsx:29:33
+     27|   it('tolerates a trailing slash and a leading dot on the extension', …
+     28|     const value = buildSrcset('/images/space/', '.avif');
+     29|     expect(srcsetWidths(value)).toEqual([480, 960, 1440, 1920]);
+       |                                 ^
+     30|     expect(parseSrcset(value)[0].url).toBe('/images/space-480.avif');
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/srcset.test.tsx > buildSrcset > rejects a five-entry width set
+AssertionError: expected [ 480, 960, 1440, 1920, 2560, 2560 ] to have a length of 5 but got 6
+
+- Expected
++ Received
+
+- 5
++ 6
+
+ ❯ tests/unit/srcset.test.tsx:35:32
+     33|   it('rejects a five-entry width set', () => {
+     34|     const five = buildSrcset('/images/hero') + ', /images/hero-2560.we…
+     35|     expect(srcsetWidths(five)).toHaveLength(5);
+       |                                ^
+     36|     expect(isExactWidthSet(five)).toBe(false);
+     37|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths
+AssertionError: expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
+
+- Expected
++ Received
+
+  [
+    480,
+    960,
+    1440,
+    1920,
++   2560,
+  ]
+
+ ❯ tests/unit/srcset.test.tsx:55:33
+     53|     expect(match).not.toBeNull();
+     54|     const value = match === null ? '' : match[1];
+     55|     expect(srcsetWidths(value)).toEqual([480, 960, 1440, 1920]);
+       |                                 ^
+     56|   });
+     57| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  03:09:58
+   Duration  6.17s (transform 214ms, setup 0ms, collect 285ms, tests 28ms, environment 0ms, prepare 235ms)
+
+  EXITCODE=1 (nonzero means the guard fired)
+
+[case 2] xs breakpoint keeps 12 grid tracks instead of 4
+  mutated line: @media (max-width: 575px) { :root { --grid-cols: 12; } }
+  mutated line: 
+[WebServer] (node:54216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:49600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport xs-375x812 › page has no horizontal scroll (1.2s)
+  ok 2 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport xs-375x812 › container padding and capped content width (395ms)
+  x  3 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap (544ms)
+(node:50900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token (831ms)
+  ok 5 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport xs-375x812 › navigation takes the documented form (609ms)
+
+
+  1) [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 12
+
+      43 |       const stats = await gridMetrics(page, 'stats-grid');
+      44 |       const features = await gridMetrics(page, 'features-grid');
+    > 45 |       expect(stats.columns).toBe(spec.cols);
+         |                             ^
+      46 |       expect(features.columns).toBe(spec.cols);
+      47 |       expect(Math.round(stats.gap)).toBe(spec.gap);
+      48 |       expect(Math.round(features.gap)).toBe(spec.gap);
+        at <repo>\tests\e2e\responsive.spec.ts:45:29
+
+    Error Context: test-results\responsive-viewport-xs-375-1cb7b-umented-track-count-and-gap-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap 
+  4 passed (11.5s)
+  EXITCODE=1 (nonzero means the guard fired)
+
+[restore check]
+  git status lines: 0

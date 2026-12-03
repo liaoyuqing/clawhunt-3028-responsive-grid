@@ -47,7 +47,7 @@
 | npm run typecheck | TypeScript 全量类型检查 | 无错误，退出码 0 |
 | npm run build | 生产构建 | release/index.html 与 release/assets 下两个文件 |
 | npm test | 单元测试 | 3 个测试文件、20 条用例全部通过 |
-| npm run test:e2e | 构建后跑 Playwright 断点断言与截图回归 | 全部用例通过，退出码 0 |
+| npm run test:e2e | 构建后跑 Playwright 断点断言与截图回归 | 37 条用例全部通过，退出码 0 |
 | npm run shots | 重新生成 docs/screenshots 下的四张整页截图 | 四张 PNG 与 docs/checks/screenshot-metrics.log |
 
 Playwright 由配置里的 webServer 自动拉起预览服务，不需要手工先开服务。
@@ -93,6 +93,7 @@ docs/checks/ 下每次交付都会刷新：
 | negative-control.log | 故意改坏后测试确实变红的记录 |
 | security-scan.log | 密钥与敏感串扫描结果 |
 | screenshot-metrics.log | 四张截图的尺寸、字节数与短哈希 |
+| metrics.log | 五个视口下容器宽、留白、列数、间距、标题字号与 currentSrc 的实测值 |
 
 ## 截图回归
 
