@@ -1,6 +1,6 @@
 # viewport | clientWidth | scrollWidth | containerWidth | padding | contentWidth | gridCols | gridGap | h1 | nav | currentSrc
-375x812 | 375 | 375 | 375 | 16 | 343 | 4 | 16 | 32 | fold-drawer | hero-480.webp
-768x1024 | 768 | 768 | 768 | 24 | 720 | 6 | 20 | 40 | fold-drawer | hero-960.webp
+375x812 | 375 | 375 | 375 | 16 | 343 | 12 | 16 | 32 | fold-drawer | hero-480.webp
+768x1024 | 768 | 768 | 768 | 24 | 720 | 12 | 20 | 40 | fold-drawer | hero-960.webp
 1024x768 | 1024 | 1024 | 1024 | 32 | 960 | 12 | 24 | 40 | horizontal-login | hero-960.webp
 1280x800 | 1280 | 1280 | 1280 | 40 | 1200 | 12 | 32 | 40 | horizontal-dropdown-cta | hero-1440.webp
 1920x1080 | 1920 | 1920 | 1280 | 40 | 1200 | 12 | 32 | 40 | horizontal-dropdown-cta | hero-1440.webp

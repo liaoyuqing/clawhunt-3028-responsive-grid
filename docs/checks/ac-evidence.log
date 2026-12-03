@@ -11,17 +11,17 @@ AC2 srcset 恰好四宽度 | vitest 调 buildSrcset 取输出数组 | 升序等�
 AC2 渲染层 srcset | 渲染 ResponsiveImage 后读 img 的 srcset 属性 | 恰含 480w 960w 1440w 1920w 四个候选 | 通过 | docs/checks/test.log + tests/unit/srcset.test.tsx
 AC2 浏览器实际选择 | 375 与 1280 视口读 img 的 currentSrc | 375 取 480 档，1280 取 1440 档 | hero-480.webp 与 hero-1440.webp | docs/checks/metrics.log 第 2 行与第 5 行 + tests/e2e/responsive.spec.ts
 
-AC3 文档四档 | 读 docs/breakpoints.md 的四档总表 | 四档且每档写出列数、两侧留白、间距、导航形态 | 列数 4/6/12/12，留白 16/24/32/40，间距 16/20/24/32，导航为折叠菜单、折叠菜单加抽屉、横向导航加登录、横向导航加二级下拉 | docs/breakpoints.md
-AC3 文档与样式不漂移 | tokens.test.ts 直接解析 src/styles/tokens.css 并与文档表格逐项比对 | 留白 16/24/32/40、间距 16/20/24/32、列数 4/6/12/12 | 全部通过 | docs/checks/test.log + tests/unit/tokens.test.ts
+AC3 文档四档 | 读 docs/breakpoints.md 的四档总表 | 四档且每档写出列数、两侧留白、间距、导航形态 | 列数四档均为 12，留白 16/24/32/40，间距 16/20/24/32，导航为折叠菜单、折叠菜单加抽屉、横向导航加登录、横向导航加二级下拉 | docs/breakpoints.md
+AC3 文档与样式不漂移 | tokens.test.ts 直接解析 src/styles/tokens.css 并与文档表格逐项比对 | 留白 16/24/32/40、间距 16/20/24/32、列数四档均为 12 | 全部通过 | docs/checks/test.log + tests/unit/tokens.test.ts
 
 需求项 容器上限 | 1920 视口读 Container 盒模型 | 内容区宽 1200 且不再随视口拉伸 | 容器宽 1280（内容 1200 加两侧各 40 留白），内容宽 1200 | docs/checks/metrics.log 第 6 行
 需求项 四档留白 | 五个视口读 Container 的左右内边距 | 16 24 32 40 随断点递增 | 16 24 32 40 40 | docs/checks/metrics.log 第 2 至 6 行
-需求项 十二列栅格 | 各视口读栅格的轨道数与间距 | md 与 lg 为 12 轨，xs 为 4 轨，sm 为 6 轨 | 4 6 12 12 12 与间距 16 20 24 32 32 | docs/checks/metrics.log 第 2 至 6 行
+需求项 十二列栅格 | 各视口读栅格的轨道数与间距 | 四档都必须保持 12 轨（列数不随断点变化，仅跨度变化） | 12 12 12 12 12 与间距 16 20 24 32 32 | docs/checks/metrics.log 第 2 至 6 行
 需求项 xs 标题降一级 | 375 视口读 h1 计算字号 | 32px | 32 | docs/checks/metrics.log 第 2 行 + tests/unit/tokens.test.ts
 需求项 四尺寸截图回归 | 四个视口整页截图后与基线逐像素比对 | 零像素差异 | 37 条 e2e 全过，其中四条为截图回归 | docs/checks/e2e.log + docs/screenshots/
 
-负面对照一 | 把 SRCSET_WIDTHS 改成五档后再跑单元测试 | 测试必须变红 | 5 failed 3 passed，EXITCODE=1 | docs/checks/negative-control.log
-负面对照二 | 在 xs 媒体块追加 --grid-cols:12 后跑栅格用例 | 测试必须变红 | 1 failed 4 passed，EXITCODE=1 | docs/checks/negative-control.log
-负面对照收尾 | 两次改坏后用 git checkout 还原并看工作区 | 工作区干净 | git status 输出 0 行 | docs/checks/negative-control.log 末节
+负面对照一 | 把 SRCSET_WIDTHS 改成五档后再跑单元测试 | 测试必须变红 | 5 failed 3 passed，Test Files 1 failed | docs/checks/negative-control.log
+负面对照二 | 让 xs 的 h1 停在 40px 不再降级后跑标题用例 | 测试必须变红 | 1 failed 4 passed，Expected 32 Received 40 | docs/checks/negative-control.log
+负面对照收尾 | 两处 mutation 用 git checkout 还原并看工作区 | 无 mutation 残留 | 还原后仅剩本次重构的预期改动 | docs/checks/negative-control.log 末节
 
 密钥与敏感串扫描 | 对受控文件跑 git grep 八类模式，另查 40 位十六进制串 | 命中数为 0 | 八类全 0，40 位串 0，仅 playwright.config.ts 有两条本机预览地址 | docs/checks/security-scan.log

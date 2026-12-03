@@ -46,7 +46,7 @@ export function App() {
             <Grid testId="stats-grid">
               {STATS.map(function (stat) {
                 return (
-                  <GridItem key={stat.label} span={{ xs: 4, sm: 2, md: 4, lg: 4 }}>
+                  <GridItem key={stat.label} span={{ xs: 12, sm: 4, md: 4, lg: 4 }}>
                     <div className="card">
                       <div className="card__value">
                         {stat.value}
@@ -71,7 +71,7 @@ export function App() {
             <Grid testId="features-grid">
               {FEATURES.map(function (feature) {
                 return (
-                  <GridItem key={feature.title} span={{ xs: 4, sm: 3, md: 4, lg: 4 }}>
+                  <GridItem key={feature.title} span={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
                     <div className="card">
                       <h3>{feature.title}</h3>
                       <p>{feature.body}</p>

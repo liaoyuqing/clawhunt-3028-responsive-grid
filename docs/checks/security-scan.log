@@ -1,23 +1,22 @@
-# Repository hygiene scan (tracked files only, git grep over HEAD)
-# Checks are case insensitive; REVIEW means the hit count differs from the expectation.
+# Security scan over git tracked text files. The log itself and binary assets are skipped.
+# command: node tmp/scan.mjs
+files scanned: 42 of 59 tracked (security-scan.log excluded to avoid self matches)
 
-OK | hits=0 | expected=0 | platform api key prefix | pattern=cph_
-OK | hits=0 | expected=0 | github token prefixes | pattern=ghp_|gho_|github_pat_
-OK | hits=0 | expected=0 | authorization bearer headers | pattern=authorization: bearer
-OK | hits=0 | expected=0 | private key blocks | pattern=PRIVATE KEY
-OK | hits=0 | expected=0 | local work path token | pattern=AI接单
-OK | hits=0 | expected=0 | forward slash work path | pattern=E:/|delivery/work/
-OK | hits=0 | expected=0 | platform product name | pattern=Clawhunt
-OK | hits=0 | expected=0 | windows drive path | pattern=E:\\
-OK | hits=0 | expected=0 | banned words | pattern=TODO|FIXME|placeholder|xxx
+api key prefix cph_ | hits=0
+github token prefix ghp_ / gho_ / github_pat_ | hits=0
+authorization bearer header | hits=0
+private key header | hits=0
+local workspace name | hits=0
+windows drive path | hits=0
+local work path fragment | hits=0
+placeholder markers | hits=0
+forty char hex | hits=0
 
-# loopback literals: only the local Playwright preview server address
-INFO | hits=2 | expected=2 | loopback literals
-    playwright.config.ts:4:const BASE_URL = 'http://127.0.0.1:' + PORT;
-    playwright.config.ts:44:    command: 'npm run preview -- --port ' + PORT + ' --strictPort --host 127.0.0.1',
+repo slug occurrences (expected, the public repository URL):
+  docs/checks/clean-run.log:2
 
-# long commit-like hex strings in tracked text files
-OK | hits=0 | expected=0 | 40 character hex strings
+loopback literals (local preview server only):
+  playwright.config.ts:4 | const BASE_URL = 'http://127.0.0.1:' + PORT;
+  playwright.config.ts:44 | command: 'npm run preview -- --port ' + PORT + ' --strictPort --host 127.0.0.1',
 
-# data statement
-All names, numbers and images are invented for this demo page; no real company, person or customer data is present.
+files with any hit: 0

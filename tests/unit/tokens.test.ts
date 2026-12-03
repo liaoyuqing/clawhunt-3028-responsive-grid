@@ -80,8 +80,8 @@ describe('breakpoint tokens', () => {
     expect(pxOf(blocks[1], '--grid-gap')).toBe(20);
     expect(pxOf(blocks[2], '--grid-gap')).toBe(24);
     expect(pxOf(blocks[3], '--grid-gap')).toBe(32);
-    expect(intOf(blocks[0], '--grid-cols')).toBe(4);
-    expect(intOf(blocks[1], '--grid-cols')).toBe(6);
+    expect(intOf(blocks[0], '--grid-cols')).toBe(12);
+    expect(intOf(blocks[1], '--grid-cols')).toBe(12);
     expect(intOf(blocks[2], '--grid-cols')).toBe(12);
     expect(intOf(blocks[3], '--grid-cols')).toBe(12);
   });

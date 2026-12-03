@@ -5,7 +5,7 @@ export interface SpanMap {
   lg?: number;
 }
 
-export const GRID_COLUMNS = { xs: 4, sm: 6, md: 12, lg: 12 } as const;
+export const GRID_COLUMNS = { xs: 12, sm: 12, md: 12, lg: 12 } as const;
 
 export type GridBreakpoint = keyof typeof GRID_COLUMNS;
 

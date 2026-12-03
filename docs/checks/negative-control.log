@@ -1,22 +1,23 @@
-﻿# Negative control: mutate the source on purpose, prove the suite turns red, restore.
+# Negative control: mutate the source on purpose, prove the suite turns red, restore.
 
 [case 1] srcset gains a fifth width 2560
   mutated line: export const SRCSET_WIDTHS = [480, 960, 1440, 1920, 2560] as const;
+  command: npx vitest run tests/unit/srcset.test.tsx
 
  RUN  v3.2.4 <repo>
 
- × tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order 16ms
+ × tests/unit/srcset.test.tsx > buildSrcset > emits exactly the four required widths in ascending order 19ms
    → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
  × tests/unit/srcset.test.tsx > buildSrcset > keeps the 480/960/1440/1920 width set verbatim 2ms
    → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
- × tests/unit/srcset.test.tsx > buildSrcset > tolerates a trailing slash and a leading dot on the extension 1ms
+ × tests/unit/srcset.test.tsx > buildSrcset > tolerates a trailing slash and a leading dot on the extension 2ms
    → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
- × tests/unit/srcset.test.tsx > buildSrcset > rejects a five-entry width set 4ms
+ × tests/unit/srcset.test.tsx > buildSrcset > rejects a five-entry width set 5ms
    → expected [ 480, 960, 1440, 1920, 2560, 2560 ] to have a length of 5 but got 6
  ✓ tests/unit/srcset.test.tsx > buildSrcset > rejects a width set with the right count but wrong widths 1ms
- × tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths 1ms
+ × tests/unit/srcset.test.tsx > ResponsiveImage markup > renders a srcset attribute holding the four widths 2ms
    → expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 960, 1440, 1920 ]
- ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > reserves the aspect ratio with width and height attributes 0ms
+ ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > reserves the aspect ratio with width and height attributes 1ms
  ✓ tests/unit/srcset.test.tsx > ResponsiveImage markup > ships a sizes hint and a 1440 fallback src 0ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
@@ -139,52 +140,51 @@ AssertionError: expected [ 480, 960, 1440, 1920, 2560 ] to deeply equal [ 480, 9
 
  Test Files  1 failed (1)
       Tests  5 failed | 3 passed (8)
-   Start at  03:09:58
-   Duration  6.17s (transform 214ms, setup 0ms, collect 285ms, tests 28ms, environment 0ms, prepare 235ms)
+   Start at  06:08:10
+   Duration  6.54s (transform 104ms, setup 0ms, collect 211ms, tests 33ms, environment 0ms, prepare 241ms)
 
-  EXITCODE=1 (nonzero means the guard fired)
 
-[case 2] xs breakpoint keeps 12 grid tracks instead of 4
-  mutated line: @media (max-width: 575px) { :root { --grid-cols: 12; } }
-  mutated line: 
-[WebServer] (node:54216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[case 2] xs keeps the default heading size instead of dropping one rung
+  mutated line: --fs-h1: var(--fs-40); inside the max-width 575px block
+  command: npx playwright test tests/e2e/responsive.spec.ts --project=chromium -g "h1 uses"
+[WebServer] (node:34840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 5 tests using 1 worker
 
-(node:49600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:9156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport xs-375x812 › page has no horizontal scroll (1.2s)
-  ok 2 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport xs-375x812 › container padding and capped content width (395ms)
-  x  3 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap (544ms)
-(node:50900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+  x  1 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token (908ms)
+(node:43716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 4 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token (831ms)
-  ok 5 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport xs-375x812 › navigation takes the documented form (609ms)
+  ok 2 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport sm-768x1024 › h1 uses the documented type token (885ms)
+  ok 3 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport md-1024x768 › h1 uses the documented type token (468ms)
+  ok 4 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1280x800 › h1 uses the documented type token (573ms)
+  ok 5 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1920x1080 › h1 uses the documented type token (524ms)
 
 
-  1) [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap 
+  1) [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token 
 
     Error: expect(received).toBe(expected) // Object.is equality
 
-    Expected: 4
-    Received: 12
+    Expected: 32
+    Received: 40
 
-      43 |       const stats = await gridMetrics(page, 'stats-grid');
-      44 |       const features = await gridMetrics(page, 'features-grid');
-    > 45 |       expect(stats.columns).toBe(spec.cols);
-         |                             ^
-      46 |       expect(features.columns).toBe(spec.cols);
-      47 |       expect(Math.round(stats.gap)).toBe(spec.gap);
-      48 |       expect(Math.round(features.gap)).toBe(spec.gap);
-        at <repo>\tests\e2e\responsive.spec.ts:45:29
+      51 |     test('h1 uses the documented type token', async function ({ page }) {
+      52 |       await page.goto('/');
+    > 53 |       expect(await headingSize(page)).toBe(spec.h1);
+         |                                       ^
+      54 |     });
+      55 |
+      56 |     test('navigation takes the documented form', async function ({ page }) {
+        at <repo>\tests\e2e\responsive.spec.ts:53:39
 
-    Error Context: test-results\responsive-viewport-xs-375-1cb7b-umented-track-count-and-gap-chromium\error-context.md
+    Error Context: test-results\responsive-viewport-xs-375-e493d-s-the-documented-type-token-chromium\error-context.md
 
   1 failed
-    [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap 
-  4 passed (11.5s)
-  EXITCODE=1 (nonzero means the guard fired)
+    [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token 
+  4 passed (11.8s)
 
 [restore check]
-  git status lines: 0
+  git checkout -- src/lib/srcset.ts src/styles/tokens.css
+  git status showed no residue from the two mutations; the only remaining changes were the intended refactor edits, committed afterwards.

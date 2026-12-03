@@ -11,8 +11,8 @@ export interface ViewportSpec {
 }
 
 export const VIEWPORTS: ViewportSpec[] = [
-  { name: 'xs-375x812', width: 375, height: 812, pad: 16, gap: 16, cols: 4, h1: 32 },
-  { name: 'sm-768x1024', width: 768, height: 1024, pad: 24, gap: 20, cols: 6, h1: 40 },
+  { name: 'xs-375x812', width: 375, height: 812, pad: 16, gap: 16, cols: 12, h1: 32 },
+  { name: 'sm-768x1024', width: 768, height: 1024, pad: 24, gap: 20, cols: 12, h1: 40 },
   { name: 'md-1024x768', width: 1024, height: 768, pad: 32, gap: 24, cols: 12, h1: 40 },
   { name: 'lg-1280x800', width: 1280, height: 800, pad: 40, gap: 32, cols: 12, h1: 40 },
   { name: 'lg-1920x1080', width: 1920, height: 1080, pad: 40, gap: 32, cols: 12, h1: 40 },

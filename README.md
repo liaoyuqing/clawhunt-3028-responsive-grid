@@ -56,8 +56,8 @@ Playwright 由配置里的 webServer 自动拉起预览服务，不需要手工�
 
 | 断点 | 范围 | 列数 | 留白 | 间距 | 导航 |
 | --- | --- | --- | --- | --- | --- |
-| xs | 小于 576px | 4 | 16px | 16px | 折叠菜单加抽屉 |
-| sm | 576 至 991px | 6 | 24px | 20px | 折叠菜单加抽屉 |
+| xs | 小于 576px | 12 | 16px | 16px | 折叠菜单加抽屉 |
+| sm | 576 至 991px | 12 | 24px | 20px | 折叠菜单加抽屉 |
 | md | 992 至 1279px | 12 | 32px | 24px | 横向导航加登录文字链 |
 | lg | 1280px 及以上 | 12 | 40px | 32px | 横向导航加二级下拉与主按钮 |
 
@@ -71,13 +71,13 @@ Playwright 由配置里的 webServer 自动拉起预览服务，不需要手工�
 
     <Container>
       <Grid>
-        <GridItem span={{ xs: 4, sm: 3, md: 4, lg: 4 }}>卡片</GridItem>
+        <GridItem span={{ xs: 12, sm: 6, md: 4, lg: 4 }}>卡片</GridItem>
       </Grid>
       <ResponsiveImage basePath="/images/hero" alt="示意配图" width={1920} height={1080} />
     </Container>
 
 - Container 的内容区上限 1200px，两侧留白随断点变化，宽屏不再继续拉伸。
-- Grid 默认在 xs/sm 折叠为 4/6 轨，传 collapse={false} 可在四档都保持 12 轨。
+- Grid 在四档都保持 12 轨，卡片按 span 跨列：xs 每行一张，sm 每行两张，md 与 lg 每行三张。
 - ResponsiveImage 的 basePath 指向不带宽度后缀的文件名，组件自行拼出四档；width 与 height 必填，用于预留宽高比。
 
 ## 证据

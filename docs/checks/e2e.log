@@ -12,57 +12,56 @@ transforming...
 rendering chunks...
 computing gzip size...
 release/index.html                   0.53 kB │ gzip:  0.39 kB
-release/assets/index-Df6E6qgO.css    6.29 kB │ gzip:  1.95 kB
-release/assets/index-CKWjW0s7.js   150.00 kB │ gzip: 49.26 kB
-✓ built in 987ms
+release/assets/index-DRr1W9I1.css    6.25 kB │ gzip:  1.92 kB
+release/assets/index-vhLb3oCq.js   149.94 kB │ gzip: 49.23 kB
+✓ built in 646ms
 
 > member-space-site-grid@1.0.0 test:e2e
 > playwright test --project=chromium
 
-[WebServer] (node:35828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:30344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 37 tests using 1 worker
 
-(node:30304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:49528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 [chromium] › tests\e2e\overflow-guard.spec.ts:7:3 › overflow guard is not vacuous › flags a page that is deliberately 1600px wide (1.5s)
-  ok  2 [chromium] › tests\e2e\overflow-guard.spec.ts:15:3 › overflow guard is not vacuous › does not flag the demo page at the same width (549ms)
-  ok  3 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport xs-375x812 › page has no horizontal scroll (621ms)
-  ok  4 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport xs-375x812 › container padding and capped content width (654ms)
-  ok  5 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap (865ms)
-  ok  6 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token (680ms)
-  ok  7 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport xs-375x812 › navigation takes the documented form (748ms)
-  ok  8 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport sm-768x1024 › page has no horizontal scroll (726ms)
-  ok  9 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport sm-768x1024 › container padding and capped content width (623ms)
-  ok 10 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport sm-768x1024 › grid exposes the documented track count and gap (716ms)
-  ok 11 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport sm-768x1024 › h1 uses the documented type token (645ms)
-  ok 12 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport sm-768x1024 › navigation takes the documented form (771ms)
-  ok 13 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport md-1024x768 › page has no horizontal scroll (664ms)
-  ok 14 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport md-1024x768 › container padding and capped content width (808ms)
-  ok 15 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport md-1024x768 › grid exposes the documented track count and gap (1.1s)
-  ok 16 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport md-1024x768 › h1 uses the documented type token (804ms)
-  ok 17 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport md-1024x768 › navigation takes the documented form (886ms)
-  ok 18 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport lg-1280x800 › page has no horizontal scroll (748ms)
-  ok 19 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport lg-1280x800 › container padding and capped content width (764ms)
-  ok 20 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport lg-1280x800 › grid exposes the documented track count and gap (917ms)
-  ok 21 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1280x800 › h1 uses the documented type token (741ms)
-  ok 22 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport lg-1280x800 › navigation takes the documented form (1.0s)
-  ok 23 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport lg-1920x1080 › page has no horizontal scroll (773ms)
-  ok 24 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport lg-1920x1080 › container padding and capped content width (960ms)
-  ok 25 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport lg-1920x1080 › grid exposes the documented track count and gap (685ms)
-  ok 26 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1920x1080 › h1 uses the documented type token (655ms)
-  ok 27 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport lg-1920x1080 › navigation takes the documented form (1.1s)
-  ok 28 [chromium] › tests\e2e\responsive.spec.ts:84:3 › responsive image › renders four srcset widths in the live DOM (989ms)
-  ok 29 [chromium] › tests\e2e\responsive.spec.ts:96:3 › responsive image › reserves every image box while the bytes are blocked (1.5s)
-  ok 30 [chromium] › tests\e2e\responsive.spec.ts:123:3 › mobile drawer › opens and closes from the toggle button (1.1s)
-  ok 31 [chromium] › tests\e2e\responsive.spec.ts:138:3 › browser picks a width from the srcset › 375px viewport loads the 480 asset (1.6s)
-  ok 32 [chromium] › tests\e2e\responsive.spec.ts:147:3 › browser picks a width from the srcset › 1280px viewport loads the 1440 asset (1.3s)
-  ok 33 [chromium] › tests\e2e\responsive.spec.ts:159:3 › image assets › every image on the page decodes with a non zero natural width (1.9s)
-  ok 34 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression xs-375x812 (3.3s)
-  ok 35 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression sm-768x1024 (3.6s)
-  ok 36 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression lg-1280x800 (3.1s)
-  ok 37 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression lg-1920x1080 (4.6s)
+  ok  1 [chromium] › tests\e2e\overflow-guard.spec.ts:7:3 › overflow guard is not vacuous › flags a page that is deliberately 1600px wide (750ms)
+  ok  2 [chromium] › tests\e2e\overflow-guard.spec.ts:15:3 › overflow guard is not vacuous › does not flag the demo page at the same width (527ms)
+  ok  3 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport xs-375x812 › page has no horizontal scroll (509ms)
+  ok  4 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport xs-375x812 › container padding and capped content width (501ms)
+  ok  5 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport xs-375x812 › grid exposes the documented track count and gap (489ms)
+  ok  6 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport xs-375x812 › h1 uses the documented type token (598ms)
+  ok  7 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport xs-375x812 › navigation takes the documented form (662ms)
+  ok  8 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport sm-768x1024 › page has no horizontal scroll (662ms)
+  ok  9 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport sm-768x1024 › container padding and capped content width (677ms)
+  ok 10 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport sm-768x1024 › grid exposes the documented track count and gap (682ms)
+  ok 11 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport sm-768x1024 › h1 uses the documented type token (611ms)
+  ok 12 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport sm-768x1024 › navigation takes the documented form (658ms)
+  ok 13 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport md-1024x768 › page has no horizontal scroll (710ms)
+  ok 14 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport md-1024x768 › container padding and capped content width (612ms)
+  ok 15 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport md-1024x768 › grid exposes the documented track count and gap (628ms)
+  ok 16 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport md-1024x768 › h1 uses the documented type token (607ms)
+  ok 17 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport md-1024x768 › navigation takes the documented form (660ms)
+  ok 18 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport lg-1280x800 › page has no horizontal scroll (609ms)
+  ok 19 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport lg-1280x800 › container padding and capped content width (600ms)
+  ok 20 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport lg-1280x800 › grid exposes the documented track count and gap (630ms)
+  ok 21 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1280x800 › h1 uses the documented type token (605ms)
+  ok 22 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport lg-1280x800 › navigation takes the documented form (622ms)
+  ok 23 [chromium] › tests\e2e\responsive.spec.ts:18:5 › viewport lg-1920x1080 › page has no horizontal scroll (577ms)
+  ok 24 [chromium] › tests\e2e\responsive.spec.ts:28:5 › viewport lg-1920x1080 › container padding and capped content width (606ms)
+  ok 25 [chromium] › tests\e2e\responsive.spec.ts:41:5 › viewport lg-1920x1080 › grid exposes the documented track count and gap (659ms)
+  ok 26 [chromium] › tests\e2e\responsive.spec.ts:51:5 › viewport lg-1920x1080 › h1 uses the documented type token (728ms)
+  ok 27 [chromium] › tests\e2e\responsive.spec.ts:56:5 › viewport lg-1920x1080 › navigation takes the documented form (785ms)
+  ok 28 [chromium] › tests\e2e\responsive.spec.ts:84:3 › responsive image › renders four srcset widths in the live DOM (655ms)
+  ok 29 [chromium] › tests\e2e\responsive.spec.ts:96:3 › responsive image › reserves every image box while the bytes are blocked (587ms)
+  ok 30 [chromium] › tests\e2e\responsive.spec.ts:123:3 › mobile drawer › opens and closes from the toggle button (687ms)
+  ok 31 [chromium] › tests\e2e\responsive.spec.ts:138:3 › browser picks a width from the srcset › 375px viewport loads the 480 asset (588ms)
+  ok 32 [chromium] › tests\e2e\responsive.spec.ts:147:3 › browser picks a width from the srcset › 1280px viewport loads the 1440 asset (597ms)
+  ok 33 [chromium] › tests\e2e\responsive.spec.ts:159:3 › image assets › every image on the page decodes with a non zero natural width (955ms)
+  ok 34 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression xs-375x812 (1.4s)
+  ok 35 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression sm-768x1024 (1.5s)
+  ok 36 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression lg-1280x800 (2.1s)
+  ok 37 [chromium] › tests\e2e\screenshots.spec.ts:5:3 › screenshot regression lg-1920x1080 (2.3s)
 
-  37 passed (58.1s)
-EXITCODE=0
+  37 passed (34.7s)

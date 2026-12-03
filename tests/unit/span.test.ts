@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { GRID_COLUMNS, buildSpanVars, clampSpan } from '../../src/lib/span';
 
 describe('grid column ladder', () => {
-  it('uses 4, 6, 12, 12 tracks in the four breakpoints', () => {
-    expect(GRID_COLUMNS).toEqual({ xs: 4, sm: 6, md: 12, lg: 12 });
+  it('keeps 12 tracks on all four breakpoints', () => {
+    expect(GRID_COLUMNS).toEqual({ xs: 12, sm: 12, md: 12, lg: 12 });
   });
 });
 
 describe('clampSpan', () => {
   it('clamps a span to the track count of the breakpoint', () => {
-    expect(clampSpan(8, 'xs')).toBe(4);
-    expect(clampSpan(8, 'sm')).toBe(6);
+    expect(clampSpan(8, 'xs')).toBe(8);
+    expect(clampSpan(8, 'sm')).toBe(8);
     expect(clampSpan(8, 'md')).toBe(8);
     expect(clampSpan(8, 'lg')).toBe(8);
   });

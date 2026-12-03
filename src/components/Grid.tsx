@@ -3,8 +3,6 @@ import { buildSpanVars, type SpanMap } from '../lib/span';
 
 export interface GridProps {
   children: ReactNode;
-  /** When true (default) the 12-track grid collapses to 4/6/12/12 tracks. */
-  collapse?: boolean;
   className?: string;
   testId?: string;
 }
@@ -16,10 +14,9 @@ export interface GridItemProps {
 }
 
 export function Grid(props: GridProps) {
-  const collapse = props.collapse === undefined ? true : props.collapse;
   const classes = ['grid', props.className].filter(Boolean).join(' ');
   return (
-    <div className={classes} data-collapse={collapse ? 'on' : 'off'} data-testid={props.testId}>
+    <div className={classes} data-testid={props.testId}>
       {props.children}
     </div>
   );
