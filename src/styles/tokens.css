@@ -40,7 +40,7 @@
   /* Layout tokens, overridden per breakpoint below. */
   --container-max: 1200px;
   --pad-inline: 16px;
-  --grid-cols: 4;
+  --grid-cols: 12;
   --grid-gap: 16px;
   --section-gap: 48px;
 }
@@ -48,7 +48,7 @@
 @media (min-width: 576px) {
   :root {
     --pad-inline: 24px;
-    --grid-cols: 6;
+    --grid-cols: 12;
     --grid-gap: 20px;
     --section-gap: 64px;
   }
